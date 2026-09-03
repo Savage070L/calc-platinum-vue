@@ -37,7 +37,6 @@
       <div class="form-group" :class="{ 'attention-next': needsGender }">
         <label class="label-row">
           {{ t('form.gender') }}
-          <span v-if="needsGender" class="next-pill">{{ t('form.nextStepGender') }}</span>
         </label>
         <div class="radio-group">
           <label class="radio-pill">
@@ -49,6 +48,7 @@
             <span>{{ t('form.female') }}</span>
           </label>
         </div>
+        <span v-if="needsGender" class="next-pill">{{ t('form.nextStepGender') }}</span>
       </div>
 
       <!-- Режим расчёта | Валюта расчёта | Курс доллара — в одну строку -->
@@ -147,7 +147,6 @@
           <label class="label-row">
             {{ t('form.term') }}
             <InfoTooltip v-bind="tip('term')" />
-            <span v-if="needsTerm" class="next-pill">{{ t('form.nextStepTerm') }}</span>
           </label>
           <span class="term-badge">
             <input
@@ -166,6 +165,7 @@
             />
             <span class="term-badge-word">{{ termWord }}</span>
           </span>
+          <span v-if="needsTerm" class="next-pill">{{ t('form.nextStepTerm') }}</span>
         </div>
         <input
           type="range"
