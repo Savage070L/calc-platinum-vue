@@ -1,7 +1,7 @@
 export default {
   appTitle: 'Pro Life Platinum — Калькулятор НСЖ',
   dataHeader: 'ДАННЫЕ',
-  ridersHeader: 'ДОПОЛНИТЕЛЬНЫЕ ПОКРЫТИЯ',
+  ridersHeader: 'СТРАХОВЫЕ ПОКРЫТИЯ',
   nextStepRiders: 'Выберите покрытия',
   calculating: 'Рассчитываем…',
   fillToCalculate: 'Заполните данные для расчёта',
@@ -62,7 +62,7 @@ export default {
     currencyUsd: '$ Доллар (USD)',
     currencyKzt: '₸ Тенге (KZT)',
 
-    enableAnnuity: 'Включить аннуитетные выплаты',
+    enableAnnuity: 'Аннуитетные выплаты',
     annuityFrequency: 'Периодичность выплат',
     annuityFreq: {
       annual: 'Раз в год',
@@ -76,6 +76,13 @@ export default {
   },
 
   riders: {
+    // ⚠️ ОСНОВНОЕ ПОКРЫТИЕ — не райдер: оно есть в договоре всегда и в модели
+    // расчёта отдельной записи не имеет (учтено самой страховой суммой).
+    // Показывается строкой, чтобы клиент видел полный состав защиты.
+    groupMain: 'ОСНОВНЫЕ ПОКРЫТИЯ',
+    groupExtra: 'ДОПОЛНИТЕЛЬНЫЕ ПОКРЫТИЯ',
+    mainSurvival: 'Дожитие до окончания срока страхования',
+    mainDeath: 'Уход из жизни в течение срока страхования',
     groupDeath: 'СМЕРТЬ',
     groupDisability: 'ИНВАЛИДНОСТЬ',
     groupTraumaHosp: 'ТРАВМЫ И ГОСПИТАЛИЗАЦИЯ',
