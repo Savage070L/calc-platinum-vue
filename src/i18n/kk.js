@@ -85,7 +85,7 @@ export default {
     groupDisability: 'МҮГЕДЕКТІК',
     groupTraumaHosp: 'ЖАРАҚАТ ЖӘНЕ АУРУХАНАҒА ЖАТҚЫЗУ',
     groupCi: 'СЫНДАРЛЫ АУРУЛАР',
-    groupExtraInsured: 'ҚОСЫМША САҚТАНДЫРУШЫ',
+    groupExtraInsured: 'ҚОСЫМША САҚТАНДЫРЫЛҒАН ТҰЛҒА',
     accidentalDeath: 'Жазатайым оқиға салдарынан өмірден өту',
     trafficDeath: 'Жол-көлік оқиғасы салдарынан өмірден өту',
     premiumWaiver: 'Жазатайым оқиғадан мүгедектік кезінде сыйақы төлеуден босату',
