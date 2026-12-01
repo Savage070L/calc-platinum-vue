@@ -509,11 +509,15 @@ const currentAge     = computed(() => local.value.dob ? PolicyCalculator.calcula
 const exitAge        = computed(() => currentAge.value && local.value.term ? currentAge.value + local.value.term : null);
 const maxTermAllowed = computed(() => currentAge.value ? Math.min(maxTerm, maxExitAge - currentAge.value) : maxTerm);
 
-watch(maxTermAllowed, (max) => {
-  if (local.value.term > max) {
+// ⚠️ flush: 'post' — урезаем срок ПОСЛЕ синхронизации с родителем. С обычным
+//    (pre) порядком watch(props.modelValue) → Object.assign успевал вернуть
+//    старый срок: при смене даты рождения ползунок вставал на максимум, а в
+//    расчёт уходил прежний срок (70 лет + 20 = 90 вместо 5).
+watch([maxTermAllowed, () => local.value.term], ([max, val]) => {
+  if (val > max) {
     local.value.term = Math.max(minTerm, max);
   }
-});
+}, { flush: 'post' });
 
 const termSliderStyle = computed(() => {
   const min = minTerm, max = maxTermAllowed.value, val = local.value.term;
